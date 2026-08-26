@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# Mreže simulator (NetSim)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interaktivna web aplikacija za učenje osnova računalnih mreža. Uključuje IP/CIDR kalkulator, binarni prikaz izračuna korak po korak i vizualni editor mrežne topologije.
 
-Currently, two official plugins are available:
+## Preduvjeti
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Node.js](https://nodejs.org/) — preporučuje se aktualna LTS verzija
+- npm (dolazi s Node.jsom)
+- Git (samo za kloniranje repozitorija)
 
-## React Compiler
+Provjerite instalaciju:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+node --version
+npm --version
+git --version
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Početno postavljanje i pokretanje
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Klonirajte repozitorij i otvorite njegov direktorij:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   ```bash
+   git clone https://github.com/ddomaz01/mreze-simulator.git
+   cd mreze-simulator
+   ```
+
+2. Instalirajte ovisnosti. Ovo napravite nakon prvog kloniranja te kad se promijene `package.json` ili `package-lock.json`:
+
+   ```bash
+   npm install
+   ```
+
+3. Pokrenite razvojni poslužitelj:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Otvorite adresu koju Vite ispiše u terminalu — uobičajeno je to [http://localhost:5173](http://localhost:5173).
+
+Za zaustavljanje poslužitelja pritisnite `Ctrl + C` u terminalu.
+
+## Dostupne naredbe
+
+| Naredba | Opis |
+| --- | --- |
+| `npm run dev` | Pokreće razvojni poslužitelj s automatskim osvježavanjem stranice. |
+| `npm run build` | Provjerava TypeScript i stvara produkcijsku verziju u direktoriju `dist/`. |
+| `npm run preview` | Lokalno prikazuje već izgrađenu produkcijsku verziju; prije toga pokrenite `npm run build`. |
+| `npm run lint` | Pokreće ESLint provjeru izvornog koda. |
+
+## Provjera prije objave
+
+```bash
+npm run lint
+npm run build
 ```
+
+Ako obje naredbe završe bez greške, produkcijski build je spreman. Datoteke za objavu nalaze se u `dist/`.
+
+## Struktura projekta
+
+```text
+src/
+├── components/     # UI komponente, IP kalkulator i topologija
+├── utils/          # Pomoćne funkcije za IP/CIDR izračune
+├── App.tsx         # Rute i glavni sadržaj aplikacije
+├── main.tsx        # Ulazna točka React aplikacije
+└── index.css       # Globalni stilovi
+```
+
+## Tehnologije
+
+- React i TypeScript
+- Vite
+- React Router
+- HTML, CSS i SVG
+
+## Funkcionalnosti
+
+- IP kalkulator s podrškom za CIDR i subnet masku
+- Mrežna i broadcast adresa, raspon hostova te wildcard maska
+- Binarni prikaz i objašnjenje izračuna korak po korak
+- Vizualna mrežna topologija: dodavanje računala i routera, povezivanje uređaja te provjera povezanosti
